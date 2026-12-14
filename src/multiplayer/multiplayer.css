@@ -1,0 +1,61 @@
+.online-page { height: 100%; overflow: auto; background: radial-gradient(ellipse at 75% 20%, #294d4c, #10191c 65%); padding: 26px; }
+.online-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; position: relative; z-index: 20; }
+.online-header > span { display: flex; gap: 8px; align-items: center; font-size: 12px; text-transform: capitalize; color: var(--lime); }
+.online-page button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 15px; border: 1px solid #a9c9b544; border-radius: 6px; background: #203b41; font-size: 12px; }
+.online-page .primary-button { background: var(--lime); color: #1b2820; }
+.online-page button[aria-pressed="true"] { outline: 2px solid var(--lime); outline-offset: 2px; }
+.online-card { max-width: 800px; margin: 40px auto; padding: 35px; border: 1px solid #bad6bc33; border-radius: 14px; background: #14282de8; }
+.auth-card { max-width: 550px; }
+.online-card h1 { font-size: clamp(26px, 4vw, 40px); margin: 16px 0; line-height: 1.15; }
+.online-card h2 { font-size: 21px; margin: 25px 0 15px; }
+.online-card p { color: #b1c8bb; line-height: 1.7; font-size: 14px; }
+.online-card p > svg { display: inline; vertical-align: middle; margin-right: 5px; }
+.online-tabs { display: flex; gap: 10px; margin: 25px 0; }
+.online-card form { display: flex; flex-direction: column; gap: 20px; }
+.online-card label { display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+.online-card input { width: 100%; background: #102329; border: 1px solid #bfd7bd55; padding: 13px; border-radius: 5px; }
+.online-card fieldset { border: 0; padding: 0; }
+.online-card legend { font-size: 13px; margin-bottom: 12px; }
+.online-swatches { display: flex; gap: 15px; }
+.online-swatches button { width: 35px; height: 35px; border-radius: 50%; }
+.online-card .online-small { font-size: 12px; margin-top: 23px; }
+.online-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 25px 0; }
+.online-profile { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.online-profile dt { color: #91b5a7; font-size: 12px; margin-bottom: 5px; }
+.online-profile dd { font-size: 14px; overflow-wrap: anywhere; }
+.online-rooms { list-style: none; padding: 0; }
+.online-rooms li { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #aacbb32a; }
+.online-rooms small { display: block; margin-top: 5px; color: #97b4a4; }
+.online-alert { position: relative; z-index: 25; display: flex; gap: 10px; align-items: center; max-width: 800px; margin: 20px auto; padding: 14px; border: 1px solid #ebaf8466; border-radius: 7px; background: #3e3029f5; font-size: 13px; }
+.online-alert button { margin-left: auto; }
+.in-city { position: relative; overflow: hidden; isolation: isolate; touch-action: none; }
+.online-world { position: absolute; inset: 0; z-index: -1; }
+.online-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.online-tags .online-name { position: absolute; left: 0; top: 0; visibility: hidden; }
+.in-city .online-header { background: #14282ddd; padding: 12px; border-radius: 8px; }
+.online-name { background: #10272fe8; border: 1px solid #dae3c755; color: #f1f3ec; border-radius: 5px; padding: 5px 9px; font-size: 12px; white-space: nowrap; pointer-events: none; }
+.online-name.self { color: var(--lime); }
+.online-roster { position: absolute; top: 125px; left: 26px; padding: 18px; width: 250px; background: #14282de8; border-radius: 8px; }
+.online-roster h2 { font-size: 16px; overflow-wrap: anywhere; }
+.online-roster p { color: #b1c8bb; font-size: 12px; margin: 7px 0 15px; }
+.online-roster ul { list-style: none; padding: 0; max-height: 35vh; overflow: auto; }
+.online-roster li { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 13px; }
+.online-roster small { display: block; font-size: 10px; color: #a6bdb2; margin-top: 3px; }
+.avatar-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.online-roster > button { width: 100%; margin-top: 10px; }
+.online-controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); text-align: center; width: max-content; max-width: calc(100% - 24px); }
+.online-controls p { font-size: 12px; background: #10272fdd; border-radius: 6px; padding: 10px; margin-bottom: 10px; }
+.online-controls > div { display: flex; gap: 8px; justify-content: center; }
+.online-controls button { touch-action: none; user-select: none; }
+.online-notices { position: absolute; right: 26px; top: 130px; max-width: 300px; pointer-events: none; }
+.online-notices p { background: #10272fdd; padding: 9px 12px; border-radius: 5px; margin-bottom: 5px; font-size: 12px; }
+.online-reconnecting { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 90%; width: 400px; padding: 25px; background: #3e3029f5; border-radius: 10px; z-index: 30; }
+@media (max-width: 700px) {
+  .online-page { padding: 14px; }.online-header { flex-wrap: wrap; gap: 14px; }.online-header .brand { font-size: 16px; }
+  .online-header > span { order: 3; width: 100%; }.online-header > button { font-size: 10px; padding: 9px; }
+  .online-card { margin: 22px auto; padding: 22px 16px; }.online-card .eyebrow { font-size: 8px; letter-spacing: 1.5px; }
+  .online-profile { grid-template-columns: 1fr; }.online-card input { font-size: 16px; }.online-roster { left: 14px; top: 145px; width: 185px; padding: 12px; }
+  .online-roster ul { max-height: 20vh; }.online-roster h2 { font-size: 12px; }.online-roster p { font-size: 10px; }
+  .online-notices { right: 14px; top: auto; bottom: 140px; max-width: 220px; }.online-notices p:not(:last-child) { display: none; }
+  .online-controls button { font-size: 10px; padding: 12px 8px; }.online-controls > div { gap: 5px; }.online-controls p { font-size: 10px; }
+}

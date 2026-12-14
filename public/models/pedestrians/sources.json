@@ -1,0 +1,30 @@
+[
+  {
+    "file": "0.glb",
+    "source": "https://raw.githubusercontent.com/HamaDler/sami-park-mayhem/bde25463aa73fb60041ec4d7695382e5e9d340a8/assets/characters/crowd/men/Casual_2.gltf",
+    "sourceSha256": "55c654d09a2a5ff6e3bd6158d4a1b462f181cd6f1e12a0f5e9d959f9c3abc438",
+    "sha256": "c5590aa564eaa42684bce302c73fc72dbaeaf4a89afe6df62091674f14bd50c3",
+    "bytes": 1170956
+  },
+  {
+    "file": "1.glb",
+    "source": "https://raw.githubusercontent.com/HamaDler/sami-park-mayhem/bde25463aa73fb60041ec4d7695382e5e9d340a8/assets/characters/crowd/men/Suit.gltf",
+    "sourceSha256": "6c89fbb31b96c1a63ad94e3dee0942bd7b34bc789a5d39fd6a6a1738a9214fb3",
+    "sha256": "eb273922afb475145cd8fc770c34e0e7853561a3ee027b321e5bdccb60cc8b7a",
+    "bytes": 1347072
+  },
+  {
+    "file": "2.glb",
+    "source": "https://raw.githubusercontent.com/HamaDler/sami-park-mayhem/bde25463aa73fb60041ec4d7695382e5e9d340a8/assets/characters/crowd/women/Casual.gltf",
+    "sourceSha256": "b0fe6e92219cd71808844a20a1a8b960fd1cf640a6546dc6362b5add6604e87c",
+    "sha256": "6fff0f2971aacc2781ab9887b527e23f4d50aea714055bc39cb5c393b02b83f5",
+    "bytes": 1217516
+  },
+  {
+    "file": "3.glb",
+    "source": "https://raw.githubusercontent.com/HamaDler/sami-park-mayhem/bde25463aa73fb60041ec4d7695382e5e9d340a8/assets/characters/crowd/women/Worker.gltf",
+    "sourceSha256": "e2bfc1039f429e870a0119e274c2dd45f6304f00c39f4570dfeb9ed4d97a063d",
+    "sha256": "dd41795984edb9f07f6d4bba24dde04d2021b2649a9af9bc1c59a4389b9d8632",
+    "bytes": 1191848
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "drivezone-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/index.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/server/src/index.js",
+    "migrate": "node --env-file-if-exists=.env src/migrate.ts",
+    "test": "node --test --test-concurrency=1 tests/*.test.ts",
+    "test:world": "node tests/serve-fixture.ts"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.18.30",
+    "@colyseus/schema": "^5.0.53",
+    "@colyseus/ws-transport": "^0.18.5",
+    "@dimforge/rapier3d-compat": "^0.19.3",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@colyseus/sdk": "^0.18.10",
+    "@types/express": "^5.0.5",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.6",
+    "typescript": "^7.0.2"
+  }
+}

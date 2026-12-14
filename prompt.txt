@@ -1,0 +1,1696 @@
+# Project: DriveZone – 3D City Car Driving Game
+
+Act as a senior 3D game developer, Three.js engineer, React architect, game physics engineer and UI/UX designer.
+
+I want you to DEVELOP a complete, playable, browser-based 3D car driving game called **DriveZone**.
+
+IMPORTANT: Do not just explain how to build the game or provide sample code. Actually create all required project files, implement the complete game, install dependencies, run it, test it and fix errors.
+
+The final result must be a working game that I can open in my browser and play.
+
+---
+
+# 1. Project Objective
+
+Develop a realistic-looking 3D car driving simulator that runs directly in a web browser.
+
+The player should be able to:
+
+- Drive a car around a 3D city environment.
+- Accelerate, brake and reverse.
+- Turn left and right.
+- Explore roads and city surroundings.
+- Avoid obstacles and other vehicles.
+- Change camera perspectives.
+- View vehicle speed.
+- Pause and restart the game.
+- Play using a keyboard or mobile touch controls.
+
+The game should feel like a small commercial-quality browser driving game.
+
+Do not build a static mockup or a non-interactive 3D scene.
+
+# 2. Technology Stack
+
+Use the following technologies:
+
+Frontend:
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+
+3D engine:
+- Three.js
+- React Three Fiber
+- @react-three/drei
+
+Physics:
+- @dimforge/rapier3d-compat
+
+Icons:
+- Lucide React
+
+Storage:
+- LocalStorage or IndexedDB for saving local high scores and preferences.
+
+Do not create a backend for this first version.
+
+The application must run locally using npm.
+
+# 3. Game Design and Environment
+
+Create a beautiful 3D city environment.
+
+Environment requirements:
+
+- Large drivable road network.
+- Multiple interconnected roads.
+- Roads with lane markings.
+- Road intersections.
+- Sidewalks.
+- Buildings of different heights.
+- Trees and streetlights.
+- Road signs and traffic signals.
+- Parking areas.
+- Grass and landscape areas.
+- Sky and realistic lighting.
+- Shadows where performance permits.
+- Daytime environment.
+
+The city should look like a proper driving game environment rather than a few primitive objects placed randomly.
+
+Use procedural generation with Three.js geometry where appropriate.
+
+Create reusable environment components.
+
+Add a minimap if practical.
+
+# 4. Vehicle Design
+
+Create a visually appealing 3D sports car.
+
+The car should include:
+
+- Main vehicle body.
+- Four wheels.
+- Wheel rotation.
+- Front headlights.
+- Rear lights.
+- Windows.
+- Windshield.
+- Side mirrors.
+- Front and rear bumpers.
+- Visible wheel steering.
+
+The car must have proper proportions and a polished appearance.
+
+Use a licensed GLB/GLTF model if a suitable model is available locally. Otherwise, create a detailed procedural 3D car using Three.js geometries.
+
+Do not depend on unavailable or broken external asset URLs.
+
+# 5. Driving Physics
+
+Implement actual vehicle movement.
+
+Required controls:
+
+- W / Arrow Up: Accelerate.
+- S / Arrow Down: Brake.
+- A / Arrow Left: Turn left.
+- D / Arrow Right: Turn right.
+- Space: Handbrake.
+- R: Reset vehicle position.
+- C: Change camera.
+- Escape: Pause game.
+
+Driving mechanics:
+
+- Smooth acceleration.
+- Realistic braking.
+- Reverse movement.
+- Speed-dependent steering.
+- Steering wheel and front wheel rotation.
+- Vehicle momentum.
+- Friction and drag.
+- Handbrake drifting.
+- Collision detection.
+- Vehicle boundaries.
+- Speed limitation.
+
+The car must not move like a flying object.
+
+Implement stable physics using Rapier or a well-designed custom vehicle controller. Use fixed physics time steps.
+
+The car must remain grounded and respond smoothly to player inputs.
+
+# 6. Camera System
+
+Implement three camera modes:
+
+1. Third-person chase camera.
+   - Camera follows behind the car.
+   - Smooth movement.
+   - Smooth rotation.
+   - Adjustable camera distance.
+
+2. First-person driving camera.
+   - Camera positioned inside the vehicle.
+   - Windshield driving perspective.
+
+3. Top-down camera.
+   - View the car from above.
+
+Allow switching cameras using C.
+
+# 7. Gameplay Modes
+
+Implement the following game modes:
+
+A. Free Drive
+- Drive around the entire city.
+- No time limit.
+- Explore the environment.
+
+B. Highway Challenge
+- Drive along a long highway.
+- Avoid traffic vehicles.
+- Track distance travelled.
+- Award points for distance.
+
+C. Parking Challenge
+- Create designated parking spaces.
+- Let players drive into the target area.
+- Detect successful parking.
+- Award points for accuracy and time.
+
+Prioritize Free Drive as the fully playable first mode. Build the other modes as functional additional modes, not just decorative buttons.
+
+# 8. Traffic System
+
+Add AI-controlled traffic vehicles.
+
+Requirements:
+- Vehicles travel along predefined road paths.
+- Maintain appropriate distance.
+- Follow lanes.
+- Avoid obvious collisions with other traffic.
+- Detect player collisions.
+- Traffic should move continuously.
+
+Start with a small number of traffic vehicles to maintain performance.
+
+# 9. Gaming HUD
+
+Create a premium gaming interface.
+
+Display:
+
+- Current speed in KM/H.
+- Current gear: P, R, N, D.
+- Distance travelled.
+- Game timer.
+- Current score.
+- Current game mode.
+- Camera mode.
+- Pause button.
+- Restart button.
+- Sound toggle.
+
+Add a circular or semi-circular speedometer.
+
+The HUD should remain readable without blocking the driving environment.
+
+# 10. Start Screen
+
+Create an attractive home screen with:
+
+Game title: DRIVEZONE
+
+Tagline: YOUR ROAD. YOUR RULES.
+
+Buttons:
+- START DRIVING
+- HIGHWAY CHALLENGE
+- PARKING CHALLENGE
+- SETTINGS
+
+Display a 3D car in the background with an attractive city environment.
+
+Use a dark premium gaming theme with subtle neon accents.
+
+# 11. Pause Screen
+
+When the player presses Escape or clicks pause, show:
+
+- Resume
+- Restart
+- Change Camera
+- Settings
+- Back to Main Menu
+
+Freeze vehicle movement and game timers while paused.
+
+# 12. Mobile Support
+
+Make the game responsive.
+
+For mobile devices, add:
+
+- On-screen accelerator.
+- On-screen brake.
+- Left steering button.
+- Right steering button.
+- Handbrake button.
+- Camera switch button.
+- Pause button.
+
+The controls must be touch-friendly.
+
+Prevent accidental page scrolling while playing.
+
+# 13. Sound Effects
+
+Add optional sound effects:
+
+- Engine sound.
+- Acceleration.
+- Braking.
+- Collision.
+- Horn.
+- Background ambience.
+
+If audio assets are unavailable, create simple synthesized sounds using Web Audio API.
+
+Include a sound on/off setting.
+
+Do not play audio before user interaction.
+
+# 14. Scoring and Progress
+
+Implement:
+
+- Distance score.
+- Driving time.
+- Collision count.
+- Best distance.
+- Best score.
+- Parking accuracy.
+- Local player statistics.
+
+Persist records locally using browser storage.
+
+Display personal best records on the home screen.
+
+# 15. Visual Quality
+
+Use:
+
+- High-quality lighting.
+- Ambient lighting.
+- Shadows.
+- Environment details.
+- Smooth camera interpolation.
+- Vehicle animations.
+- Responsive UI.
+- Clean typography.
+- Consistent spacing.
+- Premium gaming interface.
+
+Avoid an amateur-looking interface.
+
+Do not overuse unnecessary animations.
+
+# 16. Project Architecture
+
+Organize the source code professionally.
+
+Suggested structure:
+
+src/
+  components/
+    HUD/
+    Menus/
+    Controls/
+    GameUI/
+  game/
+    engine/
+    physics/
+    vehicle/
+    camera/
+    environment/
+    traffic/
+    modes/
+    audio/
+  hooks/
+  services/
+  store/
+  styles/
+  pages/
+  App.jsx
+  main.jsx
+
+Separate vehicle physics, rendering, input handling, camera controls and UI logic.
+
+Do not put the entire game into one component.
+
+# 17. Performance Requirements
+
+- Target 60 FPS on a reasonably capable desktop.
+- Aim for stable 30 FPS or better on supported mobile devices.
+- Use optimized geometry.
+- Reuse materials and geometries.
+- Use instancing for repeated buildings, trees and streetlights where suitable.
+- Limit real-time shadows.
+- Avoid unnecessary React re-renders during the game loop.
+- Use efficient collision detection.
+- Dispose of unused 3D resources correctly.
+- Show a loading screen while assets are initialized.
+
+# 18. Development Instructions
+
+Follow these implementation steps:
+
+Step 1:
+Inspect the existing workspace before making changes.
+
+Step 2:
+Create or configure the React + Vite application.
+
+Step 3:
+Install all required packages.
+
+Step 4:
+Implement the 3D city environment.
+
+Step 5:
+Implement the car model.
+
+Step 6:
+Implement driving physics and controls.
+
+Step 7:
+Implement camera modes.
+
+Step 8:
+Implement the game HUD.
+
+Step 9:
+Implement game modes.
+
+Step 10:
+Implement traffic and collisions.
+
+Step 11:
+Implement local score storage.
+
+Step 12:
+Implement responsive mobile controls.
+
+Step 13:
+Run npm build.
+
+Step 14:
+Start the development server and verify the application.
+
+Step 15:
+Fix all compilation errors, runtime errors and broken interactions.
+
+Do not stop after generating the homepage.
+
+Do not leave TODO comments for core functionality.
+
+Do not replace functional game mechanics with placeholder buttons.
+
+If an advanced feature is too complex, implement a simplified but genuinely working version.
+
+# 19. Final Deliverables
+
+I expect:
+
+1. Complete React project.
+2. Working 3D city driving game.
+3. Playable car with realistic movement.
+4. Keyboard controls.
+5. Mobile touch controls.
+6. Three camera perspectives.
+7. Functional HUD.
+8. Working free-drive mode.
+9. Functional highway and parking challenges.
+10. Traffic and collision systems.
+11. Local score saving.
+12. Responsive gaming website.
+13. README with installation and execution instructions.
+
+# 20. Final Acceptance Criteria
+
+The project is considered complete only when:
+
+- npm install succeeds.
+- npm run dev starts the application.
+- npm run build completes successfully.
+- The home screen loads.
+- START DRIVING launches a playable 3D environment.
+- The car responds to keyboard inputs.
+- The car can accelerate, brake, reverse and turn.
+- Camera switching works.
+- Speedometer updates correctly.
+- Pause and restart work.
+- Collisions are detected.
+- Local high scores are saved.
+- Mobile controls work on touch devices.
+- No major browser console errors remain.
+
+Start implementing the actual project now. Make reasonable technical decisions independently. Do not ask me to write the code or manually create each component.
+
+At the end, provide:
+- Features implemented.
+- Files created.
+- Commands to run the game.
+- Any remaining limitations.
+- Local development URL.
+
+The most important priority is to deliver a genuinely playable 3D car driving game, not just a visually attractive website.
+
+
+phase 2
+
+# DRIVEZONE – MAJOR GAME EXPANSION
+## Realistic Vehicles, Open World Maps, Missions, Rewards and Free Roam
+
+You are continuing development of my existing DriveZone 3D vehicle gaming project.
+
+IMPORTANT:
+Do not create a new project or replace the existing application.
+
+First inspect the existing codebase and understand the current Three.js, React Three Fiber, Rapier physics, vehicle controller, camera system and game architecture.
+
+Extend the existing application while preserving all currently working features.
+
+I want to transform DriveZone into a larger open-world 3D vehicle simulator inspired by modern driving simulation and open-world mission games.
+
+Implement the following features as actual working functionality.
+
+# 1. REALISTIC VEHICLE COLLECTION
+
+Expand the vehicle collection.
+
+Include these vehicle categories:
+
+CARS:
+- Sports cars
+- Supercars
+- Sedans
+- Hatchbacks
+- SUVs
+- Off-road cars
+
+COMMERCIAL VEHICLES:
+- City buses
+- School buses
+- Mini buses
+- Delivery vans
+- Pickup trucks
+- Heavy cargo trucks
+
+TWO-WHEELERS:
+- Motorcycles
+- Sports bikes
+- Scooters
+- Mountain bicycles
+- Road bicycles
+
+Each vehicle must have:
+- Unique 3D model.
+- Different dimensions.
+- Different weight.
+- Different acceleration.
+- Different maximum speed.
+- Different braking performance.
+- Different steering sensitivity.
+- Different engine sound.
+- Different handling characteristics.
+
+Use licensed 3D assets or procedural models. Never assume an unavailable model URL exists.
+
+Create a reusable vehicle configuration system.
+
+# 2. VEHICLE SPECIFICATIONS
+
+When a player selects a vehicle, display a detailed specification panel.
+
+Required specifications:
+
+- Vehicle name.
+- Vehicle category.
+- Vehicle image or 3D preview.
+- Horsepower.
+- Torque.
+- Maximum speed in KM/H.
+- Acceleration from 0–100 KM/H.
+- Braking performance.
+- Handling.
+- Steering response.
+- Vehicle weight.
+- Fuel capacity.
+- Drivetrain: FWD, RWD or AWD.
+- Vehicle price.
+- Unlock status.
+
+Create realistic game-balance specifications.
+
+Where specifications represent real production vehicles, use verified data and clearly distinguish estimated game values from manufacturer specifications.
+
+The vehicle's specifications must directly control its physics.
+
+For example:
+- A sports car should accelerate faster.
+- An SUV should have greater mass and a higher centre of gravity.
+- A truck should accelerate slowly and require more braking distance.
+- A bus should have a wider turning radius.
+- A bicycle should have different balance and steering mechanics.
+- A motorcycle should have different lean and turning behaviour.
+
+Selecting a new vehicle must update the actual physics configuration.
+
+Do not simply change the 3D model.
+
+# 3. VEHICLE GARAGE
+
+Build a complete 3D vehicle garage.
+
+Features:
+- Display available vehicles.
+- Rotate vehicle previews.
+- View vehicle specifications.
+- Select vehicles.
+- Unlock vehicles using in-game currency.
+- Display owned and locked vehicles.
+- Save selected vehicle locally.
+- Display vehicle categories.
+- Add vehicle colour customization.
+
+Create a polished game-style vehicle selection interface.
+
+# 4. OPEN WORLD MAP SYSTEM
+
+Create a larger open-world environment.
+
+Include these environments:
+
+1. Modern city.
+2. Highway.
+3. Village.
+4. Mountain roads.
+5. Countryside.
+6. Industrial area.
+7. Coastal roads.
+
+Each environment must have:
+- Connected road networks.
+- Intersections.
+- Traffic.
+- Buildings.
+- Trees.
+- Road signs.
+- Streetlights.
+- Parking areas.
+- Road markings.
+- Environmental details.
+
+Add map selection.
+
+The first playable city should be inspired by Chennai, India.
+
+Use OpenStreetMap data where practical to construct geographically inspired roads and locations.
+
+Use MapLibre GL JS for a separate interactive navigation map if useful.
+
+For the 3D environment, convert suitable road and building data into game-ready geometry.
+
+Do not make the game dependent on continuous external map API requests.
+
+Cache or locally store suitable map data and assets where licensing permits.
+
+Do not claim that a static map is real-time traffic data.
+
+If live traffic is integrated later, use a legitimate traffic data provider and its API.
+
+# 5. WORLD NAVIGATION SYSTEM
+
+Add an in-game navigation system.
+
+Features:
+- Current player position.
+- Current destination.
+- Destination marker.
+- GPS-style navigation route.
+- Distance to destination.
+- Estimated travel time.
+- Route checkpoints.
+- Direction indicators.
+- Mini-map.
+- Full-screen map.
+
+Allow the player to select a destination on the map.
+
+Calculate a drivable route through the available road network.
+
+Do not create routes through buildings, water or inaccessible terrain.
+
+# 6. FREE ROAM MODE
+
+Create a fully functional Free Roam mode.
+
+The player can:
+- Drive anywhere in the unlocked map.
+- Explore roads.
+- Drive through city areas.
+- Explore highways.
+- Enter parking areas.
+- Change vehicles through the garage.
+- Change camera views.
+- Stop and restart the vehicle.
+- Use navigation if desired.
+
+There should be no mission requirement.
+
+Do not force the player to complete missions.
+
+Allow players to enjoy driving without time limits.
+
+Save the player's last vehicle and selected map.
+
+# 7. MISSION AND TASK SYSTEM
+
+Build a reusable mission engine.
+
+Create the following mission types:
+
+A. PASSENGER PICKUP
+
+- Show a pickup location.
+- Display the destination.
+- Navigate to the pickup point.
+- Detect when the player reaches the pickup zone.
+- Allow passenger pickup.
+- Navigate to the destination.
+- Detect successful drop-off.
+- Calculate the reward.
+
+B. PACKAGE DELIVERY
+
+- Navigate to a package collection location.
+- Collect the package.
+- Display the delivery destination.
+- Deliver the package.
+- Reward the player.
+
+C. OBJECT COLLECTION
+
+- Place collectible objects around the map.
+- Show how many objects must be collected.
+- Detect player proximity.
+- Remove collected objects.
+- Update progress.
+- Award rewards.
+
+D. TIME CHALLENGE
+
+- Display destination.
+- Start countdown.
+- Navigate to destination.
+- Award bonus for completing before the deadline.
+
+E. PARKING CHALLENGE
+
+- Show designated parking area.
+- Detect vehicle position and orientation.
+- Check parking accuracy.
+- Award stars and money.
+
+F. CARGO DELIVERY
+
+- Pick up cargo.
+- Transport it to a destination.
+- Track cargo damage.
+- Reward careful driving.
+
+Each mission must contain:
+
+- Mission ID.
+- Mission name.
+- Description.
+- Mission category.
+- Starting coordinates.
+- Pickup coordinates, if applicable.
+- Destination coordinates.
+- Reward amount.
+- Time limit.
+- Completion conditions.
+- Failure conditions.
+- Current status.
+
+Mission states:
+
+AVAILABLE
+ACCEPTED
+IN_PROGRESS
+COMPLETED
+FAILED
+
+Create actual mission logic.
+
+Do not make missions decorative buttons.
+
+# 8. MISSION ROUNDS AND LEVEL SYSTEM
+
+Create a progression system.
+
+Level 1: Beginner Driver
+Level 2: City Explorer
+Level 3: Skilled Driver
+Level 4: Professional Driver
+Level 5: Expert Driver
+Level 6: Master Driver
+Level 7: Driving Legend
+
+Each level should require experience points.
+
+Players earn XP by:
+- Completing missions.
+- Delivering packages.
+- Completing races.
+- Driving safely.
+- Collecting objects.
+- Discovering locations.
+- Completing challenges.
+
+Unlock new missions and vehicles based on player level.
+
+Create mission rounds.
+
+Example:
+
+ROUND 1: BEGINNER
+- Basic driving.
+- Learn controls.
+- Simple parking.
+- Short-distance delivery.
+
+ROUND 2: CITY DRIVER
+- Passenger pickup.
+- City navigation.
+- Object collection.
+- Traffic challenges.
+
+ROUND 3: PROFESSIONAL
+- Time-based delivery.
+- Highway driving.
+- Advanced parking.
+- Longer routes.
+
+ROUND 4: EXPERT
+- Heavy vehicle driving.
+- Cargo transportation.
+- Mountain driving.
+- Difficult challenges.
+
+ROUND 5: MASTER
+- Advanced missions.
+- Multiple destinations.
+- Difficult driving conditions.
+- High-value rewards.
+
+Each round must have unlock conditions and progress tracking.
+
+# 9. IN-GAME ECONOMY
+
+Create an in-game currency system.
+
+The player earns money through:
+- Missions.
+- Deliveries.
+- Challenges.
+- Races.
+- Achievements.
+
+The player can spend money on:
+- Unlocking vehicles.
+- Vehicle upgrades.
+- Paint colours.
+- Cosmetic customization.
+
+Create a wallet interface.
+
+Display:
+- Current balance.
+- Total earnings.
+- Total spending.
+- Mission rewards.
+- Recent transactions.
+
+Save all progress locally.
+
+Do not introduce real-money payments in this version.
+
+# 10. VEHICLE UPGRADES
+
+Allow players to upgrade selected vehicles.
+
+Upgrade categories:
+- Engine.
+- Brakes.
+- Tires.
+- Suspension.
+- Handling.
+- Acceleration.
+
+Each upgrade must change actual vehicle performance.
+
+Display before-and-after specifications.
+
+# 11. WORLD TRAFFIC
+
+Create a functional traffic system.
+
+Requirements:
+- Cars follow road paths.
+- Traffic follows lanes.
+- Vehicles stop at traffic signals.
+- Vehicles maintain safe distances.
+- Vehicles respond to road intersections.
+- Different vehicle types appear.
+- Traffic collisions are detected.
+
+Add Indian-style road environments where suitable, including left-side traffic conventions.
+
+Avoid uncontrolled random traffic movement.
+
+# 12. GAME HUD
+
+Upgrade the gameplay HUD.
+
+Display:
+- Current speed.
+- Vehicle name.
+- Current gear.
+- Distance travelled.
+- Mission progress.
+- Current reward.
+- XP progress.
+- Player level.
+- Mini-map.
+- Destination distance.
+- Current game mode.
+
+Provide:
+- Pause.
+- Resume.
+- Restart.
+- Camera switch.
+- Sound controls.
+- Navigation toggle.
+
+# 13. PLAYER PROFILE
+
+Create a local player profile.
+
+Display:
+- Player name.
+- Current level.
+- Experience points.
+- Wallet balance.
+- Total distance travelled.
+- Total missions completed.
+- Owned vehicles.
+- Selected vehicle.
+- Achievements.
+- Recent activities.
+
+Persist the profile across browser sessions.
+
+Use a versioned save format and provide a reset and export/import backup option.
+
+# 14. GAME MODES
+
+The final game must support:
+
+1. FREE ROAM
+2. CAREER MODE
+3. PASSENGER MISSIONS
+4. DELIVERY MISSIONS
+5. OBJECT COLLECTION
+6. PARKING CHALLENGES
+7. HIGHWAY CHALLENGES
+8. VEHICLE TEST DRIVE
+
+Every mode must have a working entry point and actual gameplay.
+
+Prioritize Free Roam and the first three mission types.
+
+# 15. GAME MENU DESIGN
+
+Update the main menu.
+
+Display:
+
+- PLAY
+- FREE ROAM
+- CAREER MODE
+- MISSIONS
+- VEHICLE GARAGE
+- WORLD MAP
+- PLAYER PROFILE
+- LEADERBOARD
+- SETTINGS
+
+Use a premium open-world driving game interface.
+
+Design inspiration:
+- Modern driving simulators.
+- Open-world racing games.
+- Professional vehicle selection screens.
+
+Use a dark premium interface with attractive vehicle backgrounds.
+
+# 16. TECHNICAL IMPLEMENTATION
+
+Maintain the existing architecture.
+
+Use:
+- React.
+- Three.js.
+- React Three Fiber.
+- Drei.
+- Rapier physics.
+- JavaScript.
+- Tailwind CSS.
+- IndexedDB or LocalStorage.
+
+Create modular services:
+
+VehicleService
+VehiclePhysicsService
+VehicleGarageService
+MapService
+NavigationService
+MissionService
+MissionProgressService
+RewardService
+LevelService
+PlayerProfileService
+TrafficService
+SaveGameService
+
+Separate game simulation from React UI.
+
+Use a fixed physics timestep.
+
+Use efficient asset loading.
+
+Avoid unnecessary React rendering inside the game loop.
+
+Use optimized 3D assets.
+
+Implement proper loading states and error handling.
+
+# 17. IMPORTANT IMPLEMENTATION RULES
+
+1. Inspect the existing project before modifying anything.
+2. Preserve existing working functionality.
+3. Do not rewrite the project unnecessarily.
+4. Do not build placeholder buttons.
+5. Every important menu action must work.
+6. Every mission must have real completion conditions.
+7. Every vehicle must have different handling and performance.
+8. The selected vehicle must be used in actual gameplay.
+9. Save game progress locally.
+10. Ensure maps and routes are connected and drivable.
+11. Avoid broken external asset URLs.
+12. Do not introduce paid APIs as mandatory dependencies.
+13. Implement the features in manageable phases.
+14. Test after every major implementation.
+15. Run npm run build and fix errors.
+
+If a feature requires extensive work, build a simplified but functional implementation instead of leaving it incomplete.
+
+# 18. IMPLEMENTATION PRIORITY
+
+Do not attempt to implement everything in one uncontrolled code-generation step.
+
+PHASE 1:
+- Vehicle garage.
+- Vehicle specifications.
+- Vehicle-specific physics.
+- Free roam.
+- City environment.
+
+PHASE 2:
+- World map.
+- Navigation.
+- Destination markers.
+- Road-based routing.
+
+PHASE 3:
+- Mission system.
+- Passenger pickup.
+- Package delivery.
+- Object collection.
+- Rewards.
+
+PHASE 4:
+- XP and player levels.
+- Mission rounds.
+- Unlockable vehicles.
+- Economy.
+- Vehicle upgrades.
+
+PHASE 5:
+- More maps.
+- Bus and truck simulation.
+- Bicycle and motorcycle handling.
+- Improved AI traffic.
+- Optimization and testing.
+
+After each phase:
+- Run the application.
+- Test all relevant features.
+- Fix errors.
+- Update README.md.
+- Summarize what was implemented and what remains.
+
+Start by inspecting the existing DriveZone project and implement PHASE 1 first.
+
+My objective is to build a genuinely playable open-world vehicle simulator, not a static website or a collection of non-functional screens.
+
+
+next phase 
+
+# DRIVEZONE – ONLINE MULTIPLAYER OPEN-WORLD SYSTEM
+
+Extend my existing DriveZone browser-based 3D driving simulator into a real-time online multiplayer open-world game.
+
+IMPORTANT: Multiple real users must be able to access the website from different computers and join the same virtual world. They must be able to see one another, meet, walk, drive, communicate and participate in activities.
+
+This is not a local multiplayer or simulated NPC feature. Implement actual networked multiplayer.
+
+## 1. MULTIPLAYER WORLD
+
+Implement:
+- Public multiplayer city sessions.
+- Private rooms with invitation codes.
+- Multiple players in the same virtual city.
+- Player joining and leaving notifications.
+- Online player list.
+- Nearby player discovery.
+- Player name tags above characters.
+- Player avatars and animations.
+- Player position, rotation and movement synchronization.
+- Vehicle movement synchronization.
+- Nearby player visibility.
+- Reconnection after temporary network disconnection.
+
+## 2. PLAYER SYSTEM
+
+Every user should have:
+- Unique player ID.
+- Username.
+- Profile.
+- Character avatar.
+- Selected vehicle.
+- Level and XP.
+- In-game wallet.
+- Owned vehicles.
+- Friends list.
+- Achievements.
+
+Allow players to:
+- Walk around.
+- Run.
+- Enter and exit their vehicles.
+- Drive around the city.
+- Meet other players.
+- Sit as passengers in supported vehicles.
+- Customize their character.
+
+## 3. MULTIPLAYER VEHICLES
+
+Implement:
+- Real-time vehicle synchronization.
+- Vehicle ownership.
+- Player entering and exiting vehicles.
+- Passenger seating.
+- Multiplayer convoys.
+- Vehicle collisions with appropriate server validation.
+- Different vehicle types.
+- Vehicle visibility and synchronization for nearby users.
+
+## 4. SOCIAL FEATURES
+
+Implement:
+- Friends system.
+- Friend requests.
+- Invite friends.
+- Join friends' sessions.
+- Nearby player list.
+- Text chat.
+- Local proximity chat interface.
+- Private messages if appropriate.
+- Group and convoy system.
+- Player mute and report controls.
+
+Do not implement voice chat as a fake feature. Keep it as a future extension unless a real voice communication solution is integrated.
+
+## 5. MULTIPLAYER GAME MODES
+
+Implement:
+- Free Roam Multiplayer.
+- Meet Friends.
+- Convoy Driving.
+- Multiplayer Racing.
+- Taxi Missions.
+- Multiplayer Delivery Missions.
+- Parking Challenges.
+- Cooperative Missions.
+- Public City Sessions.
+- Private Friends Sessions.
+
+## 6. SERVER ARCHITECTURE
+
+Use:
+- React + Three.js + React Three Fiber for the client.
+- Rapier for physics.
+- Node.js + TypeScript for the multiplayer game server.
+- Colyseus for room-based multiplayer and real-time state synchronization.
+- WebSockets for communication.
+- PostgreSQL for accounts, profiles, friends, vehicles and progression.
+- Redis optionally for scaling session management.
+
+The game server must be authoritative for important gameplay state.
+
+Never trust the client for:
+- Mission rewards.
+- Currency changes.
+- Vehicle ownership.
+- Player level.
+- Collision outcomes where rewards or damage are affected.
+- Mission completion.
+
+## 7. PERFORMANCE AND NETWORKING
+
+Implement:
+- Network interpolation.
+- Prediction for the local player where appropriate.
+- Server reconciliation.
+- Configurable update rates.
+- Nearby-player interest management.
+- Efficient network messages.
+- Room capacity limits.
+- Server-side movement validation.
+- Reconnection and session recovery.
+- Network status display.
+- Graceful handling of lag and disconnections.
+
+Do not transmit the entire world or every player update unnecessarily.
+
+## 8. WEBSITE UI
+
+Add:
+- Login and registration.
+- Player profile.
+- Multiplayer lobby.
+- Public server browser.
+- Online player count.
+- Friends panel.
+- Invite friends.
+- Create private room.
+- Join room using code.
+- Chat interface.
+- Multiplayer HUD.
+- Connection status.
+
+## 9. SECURITY
+
+Implement server-side authentication and validation.
+
+Prevent:
+- Fake currency rewards.
+- Client-side level manipulation.
+- Unauthorized vehicle ownership.
+- Invalid movement and teleportation.
+- Unauthorized room access.
+- Chat abuse as far as practical.
+
+Use secure authentication, input validation, rate limiting and appropriate password handling.
+
+## 10. IMPLEMENTATION STRATEGY
+
+Do not rewrite my existing game.
+
+First inspect the current DriveZone project and identify its architecture.
+
+Implement multiplayer in phases:
+
+Phase 1: Create multiplayer server and connection from the existing frontend.
+
+Phase 2: Create player identity, room joining and leave handling.
+
+Phase 3: Synchronize player positions, rotations and animations.
+
+Phase 4: Synchronize vehicles and driving.
+
+Phase 5: Add friends, invitations, chat and private rooms.
+
+Phase 6: Add multiplayer missions, racing and convoys.
+
+Phase 7: Add server-side validation, performance optimization and deployment.
+
+Start with Phase 1 and Phase 2. Verify that two separate browser sessions can join the same room and see each other. Then implement synchronized player movement.
+
+Do not claim multiplayer works until it has been tested with at least two independent browser sessions.
+
+Provide:
+- Complete source code.
+- Installation instructions.
+- Frontend and backend environment variables.
+- Local development instructions.
+- Deployment architecture.
+- Build and test results.
+
+The final objective is a real online multiplayer open-world driving game accessible through the DriveZone website.
+
+
+next phase 
+
+# DRIVEZONE – REALISTIC LIVING CITY, HUMAN AI, NPC ACTIVITIES AND DYNAMIC VEHICLES
+
+Extend my existing DriveZone project into a highly realistic living-world open-world simulation.
+
+I want the city to feel alive even when the player is not interacting with it.
+
+People must walk, work, drive, shop, meet, talk, argue, fight, react to incidents and perform everyday activities. Vehicles must continuously move through the city with realistic AI driving behaviour.
+
+IMPORTANT:
+- Do not create static human models just standing on roads.
+- Do not make the city look empty.
+- NPCs must have actual behaviours, activities, animations and interactions.
+- Vehicles must actually move through the road network.
+- Implement working systems, not just visual demonstrations.
+- Extend the existing DriveZone project without destroying existing functionality.
+
+## 1. REALISTIC HUMAN POPULATION
+
+Create a complete pedestrian and NPC population system.
+
+Include different types of people:
+- Office employees.
+- Shopkeepers.
+- Customers.
+- Students.
+- Children accompanied by guardians.
+- Elderly people.
+- Delivery workers.
+- Construction workers.
+- Security guards.
+- Police officers.
+- Drivers.
+- Bus passengers.
+- Tourists.
+- Street vendors.
+- Maintenance workers.
+
+Give characters different clothing, appearances, body types and animations.
+
+Use optimized, animated 3D human models in GLB/GLTF format. Use properly licensed assets.
+
+Avoid using cubes, capsules or simple geometric shapes as final human characters.
+
+## 2. DAILY LIFE AND WORK ACTIVITIES
+
+NPCs should have daily routines.
+
+Examples:
+
+Office workers:
+- Leave their homes.
+- Walk to bus stops or parking areas.
+- Drive or travel to offices.
+- Enter office buildings where supported.
+- Work during scheduled hours.
+- Leave offices after work.
+- Visit restaurants or shops.
+- Return home.
+
+Shopkeepers:
+- Open shops.
+- Stand behind counters.
+- Serve customers.
+- Interact with other NPCs.
+- Close shops.
+
+Students:
+- Walk around school and college areas.
+- Enter and leave buildings.
+- Wait for transport.
+- Interact with other students.
+
+Construction workers:
+- Work at construction sites.
+- Carry objects.
+- Operate designated equipment.
+- Perform construction animations.
+
+Delivery workers:
+- Ride motorcycles or bicycles.
+- Collect packages.
+- Travel to destinations.
+- Deliver packages.
+
+Create a flexible NPC daily schedule system with configurable working hours, activities and destinations.
+
+## 3. HUMAN MOVEMENT AND INTERACTIONS
+
+Implement realistic character movement.
+
+Include:
+- Walking.
+- Running.
+- Standing.
+- Sitting.
+- Talking.
+- Waving.
+- Using mobile phones.
+- Eating.
+- Shopping.
+- Carrying objects.
+- Entering and exiting vehicles.
+- Boarding and leaving buses.
+- Crossing roads.
+- Waiting for traffic signals.
+
+NPCs must use pedestrian navigation paths and avoid obstacles.
+
+People should walk on footpaths wherever practical instead of randomly walking through buildings or roads.
+
+## 4. NPC RELATIONSHIPS AND SOCIAL INTERACTIONS
+
+Create interactions between NPCs.
+
+Examples:
+- Two people meet and talk.
+- Friends walk together.
+- Groups gather at public places.
+- Customers talk to shopkeepers.
+- People argue.
+- People celebrate.
+- People help someone who has fallen.
+- People react to road accidents.
+- People gather around interesting events.
+
+Use behaviour states and interaction triggers to make these actions functional.
+
+## 5. FIGHTING AND EMERGENCY BEHAVIOUR
+
+Implement occasional non-graphic NPC conflicts.
+
+Examples:
+- Two NPCs arguing.
+- An argument escalating into a scripted fight.
+- Characters using punch, block, dodge and defensive animations.
+- Nearby people reacting to the fight.
+- Some people moving away or running.
+- Other people calling emergency services.
+- Police NPCs responding to incidents.
+- The involved NPCs eventually stopping the fight and returning to appropriate behaviour.
+
+Make fights relatively uncommon and context-dependent.
+
+Keep violence non-graphic. Do not include gore or graphic injuries.
+
+Create a controlled NPC interaction state machine:
+- IDLE
+- WALKING
+- TALKING
+- ARGUING
+- FIGHTING
+- FLEEING
+- CALLING_FOR_HELP
+- RESPONDING
+- RECOVERING
+- RETURNING_TO_ACTIVITY
+
+Ensure NPCs do not become stuck in an interaction forever.
+
+## 6. REALISTIC AI TRAFFIC AND MOVING VEHICLES
+
+Create a continuously running AI vehicle traffic system.
+
+Vehicles should include:
+- Cars.
+- SUVs.
+- Vans.
+- Buses.
+- Trucks.
+- Motorcycles.
+- Scooters.
+- Auto-rickshaws.
+- Bicycles.
+- Delivery vehicles.
+- Emergency vehicles.
+
+AI vehicles must:
+- Follow actual road paths.
+- Stay in the correct lanes.
+- Follow Indian left-side driving conventions.
+- Stop at red signals.
+- Slow down near intersections.
+- Turn at junctions.
+- Maintain safe following distances.
+- Avoid obstacles.
+- React to pedestrians.
+- Stop at pedestrian crossings.
+- Park in designated spaces.
+- Pick up and drop off passengers where implemented.
+- Follow traffic routes.
+- React to accidents and roadblocks.
+
+Do not make vehicles move randomly without road awareness.
+
+Create multiple vehicle types with different sizes, acceleration, braking, speed and turning characteristics.
+
+Vehicle movement must use the same road network as player navigation.
+
+## 7. REAL-TIME VEHICLE SYSTEM
+
+I want vehicles to move continuously in the game world, not only when the player enters them.
+
+Implement two possible levels:
+
+A. Dynamic simulated traffic:
+- AI vehicles move continuously through the world.
+- New vehicles spawn and despawn based on player distance and traffic density.
+- Traffic patterns change according to time of day.
+- Traffic congestion develops naturally.
+- Vehicles react to player-controlled vehicles and pedestrians.
+- The city remains active in multiplayer sessions.
+
+B. Real-world traffic data integration:
+- Investigate whether a licensed traffic-data provider can provide current traffic conditions for the selected city.
+- If supported, use the data to influence road congestion, traffic density and estimated travel times.
+- Keep API keys on the backend.
+- Respect API usage limits and licensing.
+- Do not scrape restricted services.
+- Do not claim that individual vehicles in the game represent the exact real-world location of actual cars.
+- Clearly distinguish simulated vehicle positions from live traffic information.
+
+When no real-world traffic API is configured, the game must work fully using simulated traffic.
+
+## 8. INTERACTIVE CITY LOCATIONS
+
+Make city locations feel active.
+
+Implement:
+- Offices with working NPCs.
+- Restaurants with customers.
+- Shops with shopkeepers and customers.
+- Petrol stations with vehicles refuelling.
+- Hospitals with ambulances and staff.
+- Police stations.
+- Schools and colleges.
+- Bus stops with waiting passengers.
+- Railway stations.
+- Construction sites.
+- Parks with people walking and sitting.
+- Parking areas.
+
+Support entering selected buildings and interacting with their interiors.
+
+Start with a small number of fully functional interiors instead of making every building enterable.
+
+## 9. EMERGENCY AND CITY EVENTS
+
+Introduce occasional city events:
+
+- Vehicle accidents.
+- Traffic jams.
+- Vehicle breakdowns.
+- Road construction.
+- Police patrols.
+- Ambulances responding to emergencies.
+- Fire service vehicles.
+- Pedestrian crossing incidents.
+- Public gatherings.
+- Weather-related traffic changes.
+
+NPCs and vehicles should react to events.
+
+Events must have actual gameplay logic and must not randomly interrupt the player constantly.
+
+## 10. DYNAMIC WORLD
+
+Implement:
+- Day and night cycles.
+- Morning and evening rush hours.
+- Changing pedestrian density.
+- Changing traffic density.
+- Shops opening and closing.
+- Rain and wet roads.
+- Fog and reduced visibility.
+- Streetlights at night.
+- Different city activities at different times.
+
+The same city should feel different in the morning, afternoon, evening and night.
+
+## 11. PLAYER INTERACTION WITH THE WORLD
+
+Allow the player to:
+- Walk near NPCs.
+- Talk to selected NPCs.
+- Enter selected buildings.
+- Drive through traffic.
+- Pick up passengers.
+- Deliver packages.
+- Visit shops.
+- Refuel vehicles.
+- Park vehicles.
+- Interact with selected objects.
+- Witness city incidents.
+- Report emergencies through an appropriate in-game interaction.
+- Participate in supported missions.
+
+The player's actions should influence the environment.
+
+For example:
+- If a player blocks a road, nearby traffic should slow down or find another route.
+- If a player drives dangerously, pedestrians should react.
+- If a collision occurs, nearby NPCs should respond appropriately.
+- If a player completes a delivery, the receiving NPC should acknowledge it.
+
+## 12. MULTIPLAYER INTEGRATION
+
+All important world interactions must work in online multiplayer.
+
+Players should see:
+- Other players walking.
+- Other players driving.
+- AI pedestrians.
+- AI traffic.
+- NPC interactions.
+- City events.
+
+Synchronize important multiplayer events through the game server.
+
+Avoid sending every NPC animation frame or every distant traffic update over the network.
+
+Use server-side validation for important gameplay interactions.
+
+NPCs should not duplicate or behave differently in inconsistent ways for players sharing the same multiplayer area.
+
+## 13. TECHNICAL ARCHITECTURE
+
+Maintain the current React, Three.js, React Three Fiber, Drei and Rapier architecture.
+
+Use modular services:
+
+- NPCManager
+- NPCBehaviourService
+- NPCScheduleService
+- NPCInteractionService
+- PedestrianNavigationService
+- CharacterAnimationService
+- TrafficSimulationService
+- VehicleAIService
+- RoadNetworkService
+- TrafficSignalService
+- ParkingService
+- CityEventService
+- EmergencyResponseService
+- WorldTimeService
+- WorldPopulationService
+- WorldStreamingService
+- MultiplayerWorldSyncService
+
+Use:
+- Navigation meshes or graph-based pathfinding.
+- Road graph routing.
+- State machines and behaviour trees.
+- Spatial partitioning.
+- Object pooling.
+- Instanced rendering where suitable.
+- Level-of-detail models.
+- Distance-based simulation quality.
+- Efficient animation updates.
+
+Do not simulate every human and vehicle at full detail across the entire city.
+
+Use high-detail simulation near players and simplified simulation for distant areas.
+
+## 14. DEVELOPMENT PHASES
+
+Phase 1: Add realistic animated pedestrians walking on sidewalks and crossing roads.
+
+Phase 2: Add NPC daily routines, workplaces, shops and destinations.
+
+Phase 3: Add continuously moving AI traffic with Indian driving conventions.
+
+Phase 4: Add NPC conversations, social interactions and non-graphic fights.
+
+Phase 5: Add emergency events, police, ambulances and city reactions.
+
+Phase 6: Add real-world traffic-data integration if a suitable licensed API is available.
+
+Phase 7: Synchronize important NPC, traffic and event behaviour in multiplayer.
+
+Phase 8: Optimize the world for large cities and multiple online players.
+
+## 15. ACCEPTANCE CRITERIA
+
+Do not mark the work complete unless:
+
+1. Multiple different human characters can be seen walking through the city.
+2. Pedestrians can cross roads and avoid vehicles.
+3. NPCs can follow daily activities and travel to destinations.
+4. Vehicles continuously travel on the road network.
+5. Traffic signals affect AI driving.
+6. NPCs can interact and occasionally have non-graphic scripted fights.
+7. Other NPCs react to incidents.
+8. Emergency vehicles can respond to selected events.
+9. World behaviour changes according to time of day.
+10. The system works alongside the existing player driving and multiplayer functionality.
+11. The game remains playable and performance is measured.
+12. No core feature is represented by a non-functional placeholder.
+
+First inspect the current codebase.
+
+Do not attempt to build the entire system in one step. Implement Phase 1, run the application, test it, fix errors and then proceed to the next phases.
+
+Keep a development document showing:
+- Implemented features.
+- Remaining features.
+- Files changed.
+- Dependencies added.
+- Performance measurements.
+- Known limitations.
+
+The ultimate goal is a realistic, continuously active, multiplayer open-world city where people live, work, travel, interact and drive independently of the player.
