@@ -4,7 +4,8 @@ import { roleAt, scheduleForRole, CITY_DESTINATIONS } from './NPCScheduleService
 import { NPCInteractionService } from './NPCInteractionService.js';
 import { WorldPopulationService } from './WorldPopulationService.js';
 
-export const CHARACTER_MODELS = [0, 1, 2, 3].map((id) => `/models/pedestrians/${id}.glb`);
+const BASE_URL = import.meta.env?.BASE_URL ?? '/';
+export const CHARACTER_MODELS = [0, 1, 2, 3].map((id) => `${BASE_URL}models/pedestrians/${id}.glb`);
 
 export function canCross(edge, from, to, time, speed, vehicles) {
   const duration = edge.length / speed;
